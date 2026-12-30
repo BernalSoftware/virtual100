@@ -39,6 +39,9 @@ button{font:700 19px/1 Barlow,"Arial Narrow",sans-serif;border:0;border-radius:1
 .glo h3{font-size:32px}.glo ul{margin:12px 0 20px;padding-left:20px}.glo li{margin:5px 0}.glo a{font-weight:700;font-size:18px;text-underline-offset:4px;display:inline-block;padding:6px 0}
 .tip{margin:46px auto 0;color:var(--gris)}
 
+.req{gap:40px 56px}.req h3{color:var(--mor);margin-bottom:8px}.req table{margin:0}.req td,.req th{padding-right:14px}.req td:first-child{white-space:nowrap}
+@media(max-width:1000px){.req{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.req table{font-size:15px;line-height:1.4}.req td,.req th{padding-right:9px}}
+
 /* tablero */
 .tab{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,4vw,52px);align-items:center}
 .tem{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.tem button{background:#3a2368;color:#fff;min-height:44px;padding:0 16px;font-size:18px}.tem button[aria-pressed=true]{background:var(--ama);color:#2a1700}
