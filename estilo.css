@@ -65,7 +65,7 @@ ol.pas{counter-reset:p;list-style:none;padding:0;margin:34px auto 0;display:grid
 /* clave y preguntas */
 .cla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;align-items:start}.cla div p+p{margin-top:12px}
 details{border-top:1px solid #d9cfea;padding:4px 0}details:last-child{border-bottom:1px solid #d9cfea}summary{cursor:pointer;font:700 22px/1.25 Barlow,"Arial Narrow",sans-serif;padding:13px 0;color:var(--mor)}details p{padding-bottom:16px;color:var(--gris)}
-.pre{margin-top:26px}.ver{display:inline-flex;min-height:56px;margin-top:22px;padding-inline:30px}
+.pre{margin-top:26px}.vdo{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:26px;border-radius:14px;background:#1e0d40;box-shadow:0 16px 40px rgba(40,15,90,.25)}.ver{display:inline-flex;min-height:56px;margin-top:22px;padding-inline:30px}
 
 /* precios: primero las licencias por tiempo, que llenan la pantalla; la de por vida va aparte, más abajo */
 .pla{display:flex;flex-direction:column;justify-content:center;min-height:min(calc(100svh - 250px),900px);padding-block:52px}.pla>*{width:100%}
