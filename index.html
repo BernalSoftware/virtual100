@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual100 – Descarga</title>
+<meta name="description" content="Programa para Windows que arma un concurso de preguntas con tu computadora y un proyector: tablero para el público, panel para quien conduce, sonidos y videos.">
+<link rel="canonical" href="https://virtual100.com.mx/">
+<link rel="icon" type="image/png" href="img/icono.png"><link rel="apple-touch-icon" href="img/icono-180.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:url" content="https://virtual100.com.mx/">
+<meta property="og:title" content="Virtual100"><meta property="og:description" content="Arma un concurso de preguntas con tu computadora y un proyector. Descárgalo y pruébalo.">
+<meta property="og:image" content="https://virtual100.com.mx/img/vista.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4a208c">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="b por">
+  <svg class="fon" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path fill="#5a2aa6" d="M880-40h620v560h-90l-110 110V520H880a60 60 0 0 1-60-60V20a60 60 0 0 1 60-60z"/>
+    <path fill="#3d1876" d="M-60 470h560a56 56 0 0 1 56 56v300H-60z"/>
+    <path fill="#f0307a" d="M1230 596h230v150h-170l-46 46v-46h-14a30 30 0 0 1-30-30v-90a30 30 0 0 1 30-30z"/>
+    <path fill="#00bec8" d="M640-70h150a26 26 0 0 1 26 26v66a26 26 0 0 1-26 26h-96l-38 38V48h-16a26 26 0 0 1-26-26v-66a26 26 0 0 1 26-26z"/>
+  </svg>
+  <nav aria-label="Principal"><img src="img/logo.png" width="46" height="46" alt=""><b>Virtual100</b><a href="manual/">Manual</a><a href="versiones/">Versiones</a><a href="licencia/">Licencia</a><a href="#cual">Descargar</a></nav>
+  <div class="dos">
+    <div>
+      <h1>Tu propio concurso de preguntas</h1>
+      <p>Conecta tu computadora a un proyector o una televisión. El público ve el tablero y tú manejas las respuestas, los puntos y los sonidos desde tu pantalla.</p>
+      <div class="cel"><p><strong>Se instala en una computadora con Windows.</strong> Mándate esta página para abrirla ahí.</p><button id="compartir" type="button">Compartir enlace</button></div>
+      <div class="bot">
+        <a class="d" data-baja href="https://github.com/BernalSoftware/virtual100/releases/latest/download/Instalar-Virtual100.exe">Descargar Virtual100<small>Windows 10 y 11 · 23 MB</small></a>
+        <a class="d li" data-baja href="https://github.com/BernalSoftware/virtual100/releases/latest/download/Instalar-Virtual100-Ligero.exe">Descargar Ligero<small>Desde Windows 7 · 1.6 MB</small></a>
+      </div>
+      <p class="nota">Puedes probarlo sin límite de tiempo. Siempre descargas la versión más nueva.</p>
+    </div>
+    <div><div class="tv"><img src="img/tablero.webp" width="1280" height="720" alt="Tablero del concurso con tres respuestas descubiertas, los puntos en juego y los marcadores de los dos equipos" fetchpriority="high"></div><div class="pie"></div></div>
+  </div>
+</header>
+
+<main>
+<section class="b" id="cual">
+  <h2>¿Cuál descargo?</h2>
+  <div class="cua">
+    <div class="glo r"><h3>Virtual100</h3><ul><li>Para Windows 10 y 11 de 64 bits.</li><li>El recomendado para la mayoría de las computadoras.</li><li>Convierte los videos que Windows no puede mostrar directo.</li></ul><a data-baja href="https://github.com/BernalSoftware/virtual100/releases/latest/download/Instalar-Virtual100.exe">Descargar Virtual100 (23 MB)</a></div>
+    <div class="glo t"><h3>Virtual100 Ligero</h3><ul><li>Para Windows 7, 8, 8.1, 10 y 11, de 32 o 64 bits.</li><li>Hecho para computadoras viejas o con poca memoria.</li><li>Se juega igual: las mismas teclas, reglas y temas.</li></ul><a data-baja href="https://github.com/BernalSoftware/virtual100/releases/latest/download/Instalar-Virtual100-Ligero.exe">Descargar Ligero (1.6 MB)</a></div>
+  </div>
+  <p class="tip">¿No sabes qué Windows tienes? Pulsa las teclas Windows + R, escribe <b>winver</b> y pulsa Enter.</p>
+</section>
+
+<section class="b osc">
+  <div class="tab">
+    <div class="tv"><img id="tema" src="img/tema-patrias.webp" width="1280" height="720" alt="El tablero con el tema Fiestas Patrias" loading="lazy"></div>
+    <div><h2>Cambia el tablero para cada fiesta</h2><p style="margin-top:16px">Trae 37 temas con sus colores y efectos animados. También puedes poner tu logo, tu fondo y los nombres de los equipos.</p>
+      <div class="tem" id="temas"><button type="button" data-t="patrias" aria-pressed="true">Fiestas Patrias</button><button type="button" data-t="navidad" aria-pressed="false">Navidad</button><button type="button" data-t="halloween" aria-pressed="false">Halloween</button><button type="button" data-t="infantil" aria-pressed="false">Fiesta infantil</button></div></div>
+  </div>
+</section>
+
+<section class="b pan" id="panel">
+  <h2>Todo se maneja desde un panel</h2>
+  <div class="des" tabindex="0" role="region" aria-label="Imagen del panel"><img src="img/panel.webp" width="1366" height="661" alt="Panel de quien conduce: videos a la izquierda, botones de sonido al centro, respuestas y vista previa del tablero a la derecha, y los equipos abajo" loading="lazy"></div>
+  <div class="tres">
+    <div><h3>Solo tú ves las respuestas</h3><p>Descubre cada una con un clic o con las teclas 1 a 5. Los puntos se suman solos, y con otra tecla marcas los strikes y el robo.</p></div>
+    <div><h3>Sonidos y videos a la mano</h3><p>Carga tus audios en los botones y suenan al tocarlos. Los videos salen en el tablero.</p></div>
+    <div><h3>Tus propias preguntas</h3><p>Usa las que vienen incluidas o escribe las tuyas, y prepara el orden de cada ronda.</p></div>
+    <div><h3>Funciona sin internet</h3><p>Todo se guarda en tu computadora. Si hay internet, te avisa cuando sale una versión nueva.</p></div>
+    <div><h3>Controlador MIDI</h3><p>Conecta uno por USB y elige qué hace cada botón: respuestas, strikes o sonidos.</p></div>
+    <div><h3>Se aprende solo</h3><p>La primera vez, un tutorial marca en la pantalla qué pulsar, paso a paso.</p></div>
+  </div>
+</section>
+
+<section class="b cif" aria-label="Lo que incluye"><ul><li><b>555</b>preguntas incluidas</li><li><b>37</b>temas para el tablero</li><li><b>160</b>botones de sonido</li><li><b>18</b>espacios para video</li></ul></section>
+
+<section class="b" id="instalar">
+  <h2>Se instala en tres pasos</h2>
+  <ol class="pas"><li><h3>Descarga</h3><p>Pulsa el botón amarillo. El archivo queda en tu carpeta Descargas.</p></li><li><h3>Ábrelo</h3><p>Haz doble clic en <b>Instalar-Virtual100</b>. No hace falta ser administrador.</p></li><li><h3>Juega</h3><p>Pulsa <b>Jugar ahora</b> y luego <b>Abrir tablero</b> para mandarlo a la otra pantalla.</p></li></ol>
+  <p class="tip"><a href="manual/">Todo lo demás está en el manual</a>: preparar las preguntas, cargar tus sonidos, conducir la partida y resolver problemas.</p>
+  <div class="avi"><div><h3>Si sale «Windows protegió su PC»</h3><p>Es el aviso de Windows para programas que todavía conoce poco. Si descargaste el instalador de esta página:</p><p>1. Haz clic en <b>Más información</b>.<br>2. Haz clic en <b>Ejecutar de todas formas</b>.</p></div>
+    <div class="ven" aria-hidden="true"><strong>Windows protegió su PC</strong>SmartScreen de Microsoft Defender impidió el inicio de una aplicación desconocida.<u>Más información</u><span>Ejecutar de todas formas</span><span>No ejecutar</span></div></div>
+</section>
+
+<section class="b osc" id="clave">
+  <div class="cla"><div><h2>Pruébalo y después pide tu clave</h2></div>
+    <div><p>Al instalarlo se abre en modo de demostración, sin límite de tiempo: 15 preguntas, hasta 8 sonidos y 2 videos.</p><p>Para usarlo completo, el programa te muestra un código de tu computadora. Con ese código recibes una clave, la pegas y listo: no hay que instalar nada más.</p><p><a href="licencia/">Ver cómo se pide la clave, paso a paso</a></p></div></div>
+</section>
+
+<section class="b">
+  <h2>Preguntas frecuentes</h2>
+  <div class="pre">
+    <details><summary>¿Qué necesito para usarlo?</summary><p>Una computadora con Windows y, para que el público vea el tablero, un proyector o una televisión conectada como segunda pantalla. También funciona con una sola pantalla.</p></details>
+    <details><summary>Ya lo tengo. ¿Cómo lo actualizo?</summary><p>Desde Virtual100 5.7 y Ligero 1.9, el programa avisa cuando hay una versión nueva y se actualiza con un clic. Si tienes una anterior, descarga el instalador de esta página y ábrelo sin desinstalar nada. Se conservan tu licencia, preguntas, sonidos y diseño.</p></details>
+    <details><summary>¿Una clave sirve en varias computadoras?</summary><p>No, cada clave es para una computadora. Si cambias de equipo, pide una clave nueva con el código del equipo nuevo.</p></details>
+    <details><summary>¿Hay versión para celular o para Mac?</summary><p>No, solo para Windows.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div><img src="img/logo.png" width="38" height="38" alt=""><span>Virtual100 · BernalSoftware</span><a href="#cual">Descargar</a><a href="manual/">Manual</a><a href="versiones/">Versiones</a><a href="licencia/">Licencia</a></div></footer>
+<div class="lis" id="lis" role="status"><span id="listxt"></span><button id="liscer" type="button" aria-label="Cerrar">×</button></div>
+
+<script>
+{
+  const q = (s) => document.querySelector(s), ua = navigator.userAgent, win = /Windows/.test(ua) && !/Phone/.test(ua); let reloj = 0;
+  if (!win && (/Android|iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1))) document.body.classList.add('movil');
+  const avisa = (partes) => { q('#listxt').replaceChildren(...partes); q('#lis').classList.add('on'); clearTimeout(reloj); reloj = setTimeout(() => q('#lis').classList.remove('on'), 15000); };
+  q('#liscer').addEventListener('click', () => q('#lis').classList.remove('on'));
+  document.querySelectorAll('[data-baja]').forEach((a) => a.addEventListener('click', () => {
+    const v = document.createElement('a'); v.href = '#instalar'; v.textContent = 'Ver cómo se instala'; const n = a.href.split('/').pop();
+    setTimeout(() => avisa(win ? ['La descarga empezó. Cuando termine, abre ' + n + '. ', v] : ['Este archivo solo se puede abrir en una computadora con Windows.']), 300);
+  }));
+  q('#compartir').addEventListener('click', async () => {
+    const d = { title: 'Virtual100', url: 'https://virtual100.com.mx/' };
+    try { if (navigator.share) { await navigator.share(d); return; } await navigator.clipboard.writeText(d.url); avisa(['Enlace copiado: virtual100.com.mx']); } catch (e) { if (e.name !== 'AbortError') avisa(['Abre virtual100.com.mx en tu computadora.']); }
+  });
+  q('#temas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; q('#tema').src = 'img/tema-' + b.dataset.t + '.webp'; q('#tema').alt = 'El tablero con el tema ' + b.textContent; for (const x of q('#temas').children) x.setAttribute('aria-pressed', String(x === b)); });
+}
+</script>
+</body>
+</html>
