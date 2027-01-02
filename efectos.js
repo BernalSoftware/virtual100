@@ -71,7 +71,8 @@
   const mide = () => { const w = W; W = cab.clientWidth; H = cab.clientHeight; if (menos === 1) q = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.round(W * q); cv.height = Math.round(H * q); if (E && w && Math.abs(w - W) > 40) P = []; if (!raf) dibuja(0); };
   const anda = () => { const a = si && vis && !document.hidden; if (a && !raf) { ult = 0; raf = requestAnimationFrame(cuadro); } else if (!a && raf) { cancelAnimationFrame(raf); raf = 0; } };
   mide(); new ResizeObserver(mide).observe(cab); new IntersectionObserver((e) => { vis = e[e.length - 1].isIntersecting; anda(); }).observe(cab); document.addEventListener('visibilitychange', anda);
-  // quien pidió menos movimiento en su equipo ve las figuras quietas; los fuegos de la página de gracias se piden con un botón
-  if (!si && fija) { const b = document.createElement('button'); b.type = 'button'; b.id = 'verfue'; b.textContent = 'Ver fuegos artificiales'; b.addEventListener('click', () => { si = true; b.remove(); anda(); }); cab.lastElementChild.append(b); }
+  // quien tiene apagadas las animaciones en su equipo ve las figuras quietas y un botón para encenderlas; se recuerda lo que eligió
+  if (!si) { const lee = () => { try { return localStorage.getItem('animacion') === 'si'; } catch { return false; } }, b = document.createElement('button'); si = lee(); b.type = 'button'; b.id = 'verfue';
+    const pinta = () => { b.textContent = si ? 'Detener animación' : fija ? 'Ver fuegos artificiales' : 'Ver animación'; }; pinta(); b.addEventListener('click', () => { si = !si; try { localStorage.setItem('animacion', si ? 'si' : 'no'); } catch { /* sin permiso para guardar */ } pinta(); anda(); }); cab.append(b); }
   anda();
 }
