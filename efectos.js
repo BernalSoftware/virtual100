@@ -1,12 +1,12 @@
 /* Animación del encabezado. En la portada cambia sola con la fecha del equipo de quien la abre (CAL); data-fx en la etiqueta script la deja fija.
    Para verla en otra fecha: https://virtual100.com.mx/?epoca=navidad (los nombres están en CAL). Pruebas: node pruebas/web.js */
-{
-  // desde qué día (mes y día) empieza cada una; dura hasta que empieza la siguiente
-  const CAL = [[101, 'anio'], [103, 'reyes'], [107, 'invierno'], [208, 'valentin'], [215, 'invierno'], [320, 'primavera'], [427, 'nino'], [501, 'primavera'], [507, 'madres'], [511, 'primavera'], [621, 'verano'], [910, 'patrias'], [917, 'verano'], [922, 'otono'], [1028, 'halloween'], [1101, 'muertos'], [1103, 'otono'], [1201, 'navidad'], [1230, 'anio']];
+fx: {
+  // desde qué día (mes y día) empieza cada una; dura hasta que empieza la siguiente. «nada» es la página normal; las estaciones salen solo el día en que empiezan (el invierno cae en Navidad, que ya trae nieve)
+  const CAL = [[101, 'anio'], [103, 'reyes'], [107, 'nada'], [208, 'valentin'], [215, 'nada'], [320, 'primavera'], [321, 'nada'], [427, 'nino'], [501, 'nada'], [507, 'madres'], [511, 'nada'], [621, 'verano'], [622, 'nada'], [910, 'patrias'], [917, 'nada'], [922, 'otono'], [923, 'nada'], [1028, 'halloween'], [1101, 'muertos'], [1103, 'nada'], [1201, 'navidad'], [1230, 'anio']];
   const epoca = (f) => { const n = (f.getMonth() + 1) * 100 + f.getDate(); return CAL.filter((a) => a[0] <= n).pop()[1]; };
   const fija = document.currentScript.dataset.fx, pide = new URLSearchParams(location.search).get('epoca'), cual = fija || (CAL.some((a) => a[1] === pide) ? pide : epoca(new Date()));
-  window.epocaDe = epoca;
-  const cab = document.querySelector('header'), cv = document.createElement('canvas'), x = cv.getContext('2d'); cab.dataset.epoca = cual; cab.classList.add('fx'); if (['anio', 'reyes', 'halloween'].includes(cual)) cab.classList.add('noche'); cv.className = 'fon'; cv.id = 'efecto'; cv.setAttribute('aria-hidden', 'true'); cab.querySelector('.fon').after(cv);
+  window.epocaDe = epoca; document.querySelector('header').dataset.epoca = cual; if (cual === 'nada') break fx;
+  const cab = document.querySelector('header'), cv = document.createElement('canvas'), x = cv.getContext('2d'); cab.classList.add('fx'); if (['anio', 'reyes', 'halloween'].includes(cual)) cab.classList.add('noche'); cv.className = 'fon'; cv.id = 'efecto'; cv.setAttribute('aria-hidden', 'true'); cab.querySelector('.fon').after(cv);
   const T2 = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), de = (l) => l[Math.floor(Math.random() * l.length)], COL = ['#ffd700', '#ff4d6d', '#4dd2ff', '#7dff6b', '#ff9f1c', '#d77bff', '#ffffff'], pick = () => de(COL);
   const rgb = (c, t) => [1, 3, 5].map((i) => { const v = parseInt(c.slice(i, i + 2), 16); return Math.round(v + (255 - v) * t); }).join(), LUZ = {}, luz = (c) => { if (!LUZ[c]) { const m = LUZ[c] = document.createElement('canvas'); m.width = m.height = 128; const g = m.getContext('2d'), d = g.createRadialGradient(64, 64, 0, 64, 64, 64); for (const [o, t, a] of [[0, 1, 1], [0.12, 0.6, 0.95], [0.34, 0, 0.42], [0.65, 0, 0.12], [1, 0, 0]]) d.addColorStop(o, 'rgba(' + rgb(c, t) + ',' + a + ')'); g.fillStyle = d; g.fillRect(0, 0, 128, 128); } return LUZ[c]; };
   let W = 0, H = 0, q = 1, P = [], sal = 0, ult = 0, raf = 0, vis = true, tt = 0, menos = 1, lentos = 0, si = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,7 +27,7 @@
   };
   /* f: figuras, n: cuántas en una pantalla grande, r: tamaño, v: velocidad (negativa = sube), b: vaivén, g: giro, t: voltereta */
   const ROSA = ['#ff9ecb', '#ffc4de', '#ff7ab5', '#ffffff'], EF = {
-    invierno: { f: ['nieve'], n: 85, r: [3, 13], v: [24, 80], b: 24, g: 0.5 }, navidad: { f: ['nieve'], n: 70, r: [3, 13], v: [24, 80], b: 24, g: 0.5, focos: 1 },
+    navidad: { f: ['nieve'], n: 70, r: [3, 13], v: [24, 80], b: 24, g: 0.5, focos: 1 },
     valentin: { f: ['corazon'], c: ['#ff3d7f', '#ff8fb8', '#ff5fa2', '#ffc4de'], n: 34, r: [8, 21], v: [-75, -28], b: 20, g: 0 }, primavera: { f: ['petalo', 'petalo', 'flor'], c: ROSA, n: 40, r: [8, 16], v: [26, 66], b: 36, g: 1, t: 1 },
     nino: { f: ['globo'], c: ['#ff3b5c', '#ffc51f', '#2fb4ff', '#3fd668', '#b566ff', '#ff8c1a'], n: 16, r: [17, 30], v: [-70, -34], b: 14, g: 0 }, madres: { f: ['petalo'], c: ['#ff2f5f', '#ff4d79', '#ff9dba', '#e0184f'], n: 42, r: [8, 17], v: [28, 70], b: 36, g: 1, t: 1 },
     verano: { f: ['burbuja'], n: 32, r: [6, 24], v: [-70, -24], b: 18, g: 0, sol: 1 }, patrias: { f: ['confeti'], c: ['#12b455', '#ffffff', '#ff2c43'], n: 80, r: [5, 9], v: [60, 140], b: 24, g: 2, t: 2 },
